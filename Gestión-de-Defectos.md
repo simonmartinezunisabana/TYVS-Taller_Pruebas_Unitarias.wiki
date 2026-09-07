@@ -1,0 +1,1 @@
+Ver [`defectos.md`](https://github.com/simonmartinezunisabana/TYVS-Taller_Pruebas_Unitarias/blob/master/defectos.md) en la raíz del repositorio — 5 defectos documentados (4 de las reglas de negocio R2/R4/R5/R6, más el hallazgo de PIT sobre `Person`), todos con estado **Resuelto** y la prueba que los verificó.
