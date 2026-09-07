@@ -1,0 +1,8 @@
+**¿Qué escenarios no se cubrieron y por qué?**
+El dominio actual no distingue casos como nombres inválidos (vacíos, con caracteres especiales) ni valida `Gender` más allá de que sea uno de los tres valores del enum — porque ninguna regla de negocio (R1–R7) impone restricciones sobre esos dos campos. Cubrirlos habría sido "cobertura por cobertura" sin una regla real detrás, el mismo antipatrón de *coverage theater* que señala el README.
+
+**¿Qué defectos reales detectaron las pruebas?**
+Los 4 defectos de negocio documentados en `defectos.md` (R2, R4, R5, R6): en cada caso, antes de implementar la regla correspondiente, `Registry` devolvía `VALID` para entradas que deberían haber sido rechazadas. Además, las pruebas de mutación revelaron un defecto de *cobertura débil* (no de lógica incorrecta): dos getters de `Person` sin ninguna prueba que dependiera de su valor.
+
+**¿Cómo mejorarías la clase `Registry` para facilitar su prueba?**
+Extraer cada regla de negocio a un método privado con nombre propio (por ejemplo, `esDocumentoValido`, `esEdadBiologicamentePosible`, `esMayorDeEdad`) haría que cada guarda se pudiera razonar y, potencialmente, probar de forma más aislada, y dejaría `registerVoter` como una lista legible de validaciones en orden. También se podría inyectar el `Set<Integer>` de ids registrados (en vez de crearlo internamente) para poder inspeccionar o precargar el estado de duplicados directamente desde las pruebas, sin depender de llamadas previas al mismo método.
